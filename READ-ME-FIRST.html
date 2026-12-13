@@ -1,0 +1,251 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Classroom Points</title>
+<style>body{font:17px/1.65 system-ui,sans-serif;color:#182a39;background:#f3f6f9;margin:0}main{max-width:860px;margin:36px auto;background:white;padding:42px;border-radius:16px}h1{font-size:36px}h2{margin-top:34px;font-size:23px}h3{margin-top:24px;font-size:18px}code{background:#eef3f5;padding:2px 6px}li{margin:10px 0}.note{border-left:4px solid #0d7a65;background:#edf7f4;padding:16px}table{width:100%;border-collapse:collapse}td,th{text-align:left;border-bottom:1px solid #d7e3df;padding:10px;vertical-align:top}small{color:#5e6f7e}a{color:#0d7a65}</style>
+<main><small>WINDOWS DESKTOP EXCEL · CLASSROOM EDITION</small><h1>Classroom Points</h1>
+<p>Add participation points by numpad, card, keyboard shortcut or by hand, and deduct a point when needed. Every point is written to your Excel workbook and saved at once. Your class and week follow the leaderboard in Excel.</p>
+
+<h2>Starting the program</h2>
+<p>Extract the whole ZIP into a folder you can write to, such as Documents. There are two ways to start it. They are the same program and share the same <code>Data</code> folder, so you can switch between them at any time; only one can run at a time.</p>
+<table>
+<tr><th>Start with</th><th>What happens</th><th>Use it when</th></tr>
+<tr><td><code>Classroom-Points.exe</code></td><td>The window opens at once. Nothing else appears.</td><td>Normally. This is the quicker way.</td></tr>
+<tr><td><code>Start.cmd</code></td><td>A black PowerShell window opens and builds the program from the <code>.cs</code> files in the <code>Code</code> folder, then the helper window opens. Each start takes a few seconds. Nothing is saved and the .exe is not changed. Leave the black window open while you work.</td><td>Windows or your school's settings will not run the .exe.</td></tr>
+</table>
+<p><strong>If Windows blocks the .exe.</strong> The first time, Windows may show “Windows protected your PC”, because the file came from a download and has no publisher signature. Choose <strong>More info</strong>, then <strong>Run anyway</strong>. If that choice is not offered on your computer, use <code>Start.cmd</code>.</p>
+<p><strong>If Start.cmd shows an error.</strong> It stays in the black window; copy that text. The script uses a PowerShell setting for that window only and does not override school restrictions.</p>
+<p>The .exe does not need the <code>Code</code> folder, and it does not change if they are edited; they belong to <code>Start.cmd</code>. Keep the whole folder together either way, so that both find the same <code>Data</code> folder and this page.</p>
+
+<h2>A new points workbook</h2>
+<p>On the Classroom page, <strong>New points workbook…</strong> saves an empty workbook to fill in: <strong>لوحة الصدارة</strong> (leaderboard), <strong>التحليل</strong> (all classes), <strong>الإعدادات</strong> (class names and weeks) and <strong>قالب صف</strong> (the class template). For each class, copy <strong>قالب صف</strong> (right-click the tab → Move or Copy → Create a copy), rename the copy to the class name, type the students' names in the blue column, and write the class name in <strong>الإعدادات</strong> column A. Then open the workbook in Excel, click <strong>Refresh</strong> and connect it.</p>
+
+<h2>Daily use</h2>
+<ol>
+<li>Open your Excel workbook in desktop Excel.</li>
+<li>Start the program. The workbook used last time is connected automatically if it is open; otherwise click <strong>Refresh</strong>, select the workbook, then <strong>Connect workbook</strong>. A backup is saved before scoring; the newest 5 backups are kept.</li>
+<li>Choose the <strong>Class</strong> and <strong>Week</strong>. This sets <strong>لوحة الصدارة!B4</strong> and <strong>F4</strong> and saves the workbook; you can also change them in Excel, and the pickers follow. The lists come from <strong>الإعدادات!A5:A28</strong> and <strong>D5:D25</strong>; a class appears only if it has a sheet.</li>
+<li>Turn on the <strong>scoring switch</strong> at the top right, so that it reads <strong>SCORING ON</strong>. Scoring always starts paused.</li>
+<li>Choose a student number from 1–60. The student's name and weekly points appear; they refresh about once a second.</li>
+<li>Click <strong>+1 Add point</strong> or <strong>−1 Deduct point</strong>, or use a shortcut, the numpad or a card. A sound and a banner follow once Excel has saved the point; a different sound means the point was not given, and the line at the bottom of the window says why.</li>
+<li>Keep Excel and the helper open while presenting.</li>
+</ol>
+
+<h2>The window</h2>
+<p>The sidebar on the left has nine pages:</p>
+<table>
+<tr><th>Page</th><th>What it is for</th></tr>
+<tr><td>Classroom</td><td>Workbook, class and week; the student's number, name and points; +1, −1 and Undo; random student, leaderboard and class league; the Numpad remote switch.</td></tr>
+<tr><td>Abilities</td><td>Abilities mode: the switch, the chance, the list of abilities and who holds one.</td></tr>
+<tr><td>Violations</td><td>Behaviour violations: recording, alerts, actions and notes, and the violation codes.</td></tr>
+<tr><td>Reports</td><td>Parent reports in Word and PDF, and their settings.</td></tr>
+<tr><td>Options</td><td>The random-pick rules, the numpad key list and the keyboard shortcut list.</td></tr>
+<tr><td>Notifications</td><td>The banners on the classroom screen: point banner, random-pick animation, rank changes and leaderboard time.</td></tr>
+<tr><td>Sounds</td><td>A sound for each action.</td></tr>
+<tr><td>Reader &amp; cards</td><td>Connecting a card reader and assigning cards to student numbers.</td></tr>
+<tr><td>Activity</td><td>Everything that happened in this session.</td></tr>
+</table>
+<p>On every page, the top bar shows the connected class and week and the scoring switch, and the line at the bottom shows the latest action with a light: green for saved, blue for undone, red for failed. <strong>Help</strong> at the bottom of the sidebar opens this page and <strong>Open Data folder</strong> opens the program's files.</p>
+
+<h2>Keyboard shortcuts</h2>
+<p>These work everywhere, also while PowerPoint is fullscreen. They act on the student number selected in the helper.</p>
+<table><tr><th>Shortcut</th><th>Action</th></tr>
+<tr><td>Ctrl + Alt + F8</td><td>Add 1 point</td></tr>
+<tr><td>Ctrl + Alt + F7</td><td>Deduct 1 point</td></tr>
+<tr><td>Ctrl + Alt + F9</td><td>Undo the last change; press again to step further back</td></tr>
+<tr><td>Ctrl + Alt + F6</td><td>Choose a random student</td></tr>
+<tr><td>Ctrl + Alt + F10</td><td>Show / hide the leaderboard</td></tr>
+<tr><td>Ctrl + Alt + F11</td><td>Show / hide the class league</td></tr></table>
+<p>Use Fn too if your laptop requires it. If another program already uses a shortcut, use the buttons instead.</p>
+
+<h2>Points and Undo</h2>
+<p>Every change is +1 or −1. <strong>Negative points are allowed</strong>, within the workbook's −100 to 100 range. A blank cell becomes 1 on addition or −1 on deduction. Setting the scoring switch to PAUSED stops additions and deductions; Undo remains available.</p>
+<p><strong>Undo</strong> restores the original value, including a blank. It remembers the last 30 changes since the workbook was connected: each press undoes one more, newest first, and the line at the bottom of the window says how many are left. If a cell or student row was edited in Excel after its point was saved, that one change is left as it is and skipped, and the next press continues with the change before it. In abilities mode, a used ability is part of the same list, and Undo gives it back. Reconnecting a workbook clears the list.</p>
+<p>A shortcut, numpad press or card tap made while Excel is still saving the previous point is not lost: it waits and is applied as soon as the save finishes, in order (up to 20 waiting). If a save fails, waiting presses are discarded so that nothing is scored blindly, and scoring pauses until you have looked at Excel.</p>
+
+<h2>Numpad remote</h2>
+<p>Use any USB or wireless numpad as a remote. Switch on <strong>Numpad remote</strong> on the Classroom page; the choice is remembered. Then, from anywhere in the room:</p>
+<table><tr><th>Numpad keys</th><th>Action</th></tr>
+<tr><td><code>12</code> then <code>+</code></td><td>Add 1 point to student 12; each further <code>+</code> adds another</td></tr>
+<tr><td><code>12</code> then <code>−</code></td><td>Deduct 1 point from student 12</td></tr>
+<tr><td><code>+</code> or <code>−</code> alone</td><td>Score the student already selected (for example after a random pick)</td></tr>
+<tr><td><code>*</code></td><td>Choose a random student</td></tr>
+<tr><td><code>/</code></td><td>Show / hide the leaderboard</td></tr>
+<tr><td><code>0</code> then <code>/</code></td><td>Show / hide the class league</td></tr>
+<tr><td><code>0</code> <code>0</code> <code>0</code></td><td>Show every student of the selected class with their number, in large letters on the classroom screen. Any other key hides it; it also goes by itself after 30 seconds.</td></tr>
+<tr><td><code>12</code> then <code>/ / /</code></td><td>Use student 12's ability (abilities mode only)</td></tr>
+<tr><td><code>.</code></td><td>Clear a mistyped number</td></tr>
+<tr><td><code>. . .</code> then <code>12</code> <code>+</code> <code>5</code> <code>+</code></td><td>Record violation 5 for student 12 (see <a href="#violations">Behaviour violations</a>)</td></tr></table>
+<p>Typing a number shows a <strong>SELECTED</strong> banner with the student's name, so you can check it before pressing + or −. A new number starts after a 2.5-second pause, after a third digit, or after <code>.</code>; <code>07</code> and <code>7</code> both select student 7. Numbers above 60, or numbers not in the current class, are refused with the error sound. Use <code>+</code>, not Enter: Enter is not captured and would move PowerPoint to the next slide.</p>
+<p>While the remote is on, the numpad keys work <strong>only</strong> for this helper, so they never reach PowerPoint (where typing 12 and Enter would jump to slide 12). The main keyboard's number row is not affected. Turn the remote off to type numbers in Excel with the numpad. Keep <strong>Num Lock on</strong>: switching the remote on turns it on, but if it is switched off later, the numpad sends arrow keys instead, which move PowerPoint slides. Laptops whose numpad is built into the letter keys (U I O / J K L) are not suitable, because Num Lock turns those letters into numbers.</p>
+<p>A number typed while the previous point is still saving is applied as soon as the save finishes, and so is a + or −, so <code>12 + + +</code> gives three points however fast you press. Scoring must be on.</p>
+
+<h2>Choosing a random student</h2>
+<p>Click <strong>Choose random student</strong> on the Classroom page, press <strong>Ctrl + Alt + F6</strong>, or press <code>*</code> on the numpad. The helper takes the class selected on the leaderboard, picks a named student with a unique number from 1–60, and fills that number into the scoring control. Rows without a name or number, and duplicated numbers, are left out. Within the draw every student has an equal chance.</p>
+<p>The purple <strong>RANDOM PICK</strong> banner shows the name and student number on the classroom screen. Picking works while scoring is paused and never changes Excel. After the answer, use +1 / −1, Ctrl + Alt + F8 / F7 or the numpad's + / − to score the chosen student; scoring must be on and a week must be selected.</p>
+<h3>Options: who is in the draw</h3>
+<p><strong>Don't repeat the last [6] students picked</strong> sets how many of the most recently picked students are skipped. With 6, a student cannot be picked again until 6 other students have been picked after them; then they are back in the draw. Set <strong>0</strong> for fully random picks, where repeats are possible. If the number is larger than the class, everyone except the student picked last is skipped in turn, so the picker never gets stuck. Recent picks are remembered per class, also between lessons and restarts, and by name, so renumbering a list does not change who was picked recently.</p>
+<p><strong>Fewest points first</strong> limits the draw to the students with the lowest points for the selected week (or for the whole term when the period is <strong>الإجمالي</strong>); a score below zero counts as zero. At the start of a week that is everyone; as points are given it becomes the students still on zero, then those on one, and so on, so everybody gets a turn before anybody gets a second one. The no-repeat rule still applies first. It is off unless you switch it on, and the choice is remembered.</p>
+<h3>Notifications: how the pick is revealed</h3>
+<p>The student is always chosen <strong>before</strong> any animation starts; the animation only reveals the choice.</p>
+<table><tr><th>Animation</th><th>What the class sees</th></tr>
+<tr><td>Spin</td><td>Names from the class flash past, quickly at first and then slower, until the chosen one stays.</td></tr>
+<tr><td>Slot reel</td><td>Names roll upwards through the banner like a slot machine and ease to a stop on the chosen one.</td></tr>
+<tr><td>Countdown</td><td>A large 3, 2, 1, then the name. No other names are shown.</td></tr>
+<tr><td>Word by word</td><td>The chosen name appears one word at a time; the last word arrives with the reveal.</td></tr>
+<tr><td>Surprise</td><td>One of the four above, picked at random each time.</td></tr></table>
+<p><strong>Length (seconds)</strong> sets how long the reveal takes, from 1 to 6 (2 unless you change it). <strong>Preview pick</strong> plays the animation with sample names and does not read or change Excel. Scoring a point during an animation cancels it and shows the point banner. Switch off <strong>Animate the random pick</strong> to show the result at once.</p>
+
+<h2>Abilities mode</h2>
+<p>With abilities mode on, a student who earns a point may also win an <strong>ability</strong>: a small privilege such as asking a friend or skipping a question. The student keeps it until it is used. The helper draws the ability, remembers who holds it and announces it on the classroom screen; <strong>you</strong> decide what it allows and enforce it in class. Abilities never change points or the workbook.</p>
+<h3>Switching it on</h3>
+<p>Open the <strong>Abilities</strong> page and switch on <strong>Abilities mode</strong>. Set <strong>Chance of an ability after each point</strong>: 25 means about one saved point in four gives an ability, 100 means every point, 0 means never. The mode is off until you switch it on, and both choices are remembered.</p>
+<h3>Winning an ability</h3>
+<ul>
+<li>Only a saved <strong>+1</strong> can give an ability, whether it came from a button, a shortcut, the numpad or a card. Deductions and Undo never do.</li>
+<li>As soon as the point banner is up, an orange strip appears directly under it and fills from left to right, revealing <strong>NEW ABILITY!</strong> with the ability and what it allows, with its own sound. It disappears together with the point banner. If you give the same student another point straight away (or deduct, or undo that later point), the strip stays under the new banner. A point for a different student replaces it; the ability is still given, and selecting the student shows it. If point banners are switched off, the strip appears on its own at the top of the screen.</li>
+<li>A student holds <strong>one ability at a time</strong> and cannot win another until it is used.</li>
+<li>Undoing a point takes back the ability that point gave.</li>
+<li>Abilities do not expire. They are kept between lessons and restarts, per class and by student name, until they are used or you clear the class.</li>
+</ul>
+<h3>Using an ability</h3>
+<p>Select the student, then press <code>/</code> <strong>three times quickly</strong> on the numpad, for example <code>12 / / /</code>. A large card in the middle of the classroom screen charges up, bursts and shows <strong>ABILITY USED</strong> for as long as a point banner stays, with the student and the ability; the ability is then removed from that student. If the student holds no ability, the error sound plays and nothing changes. You can also use the <strong>Use the ability of student …</strong> button on the Abilities page. Scoring does not have to be on.</p>
+<p>When you type a number for a student who holds an ability, the same orange strip appears directly under the SELECTED banner, showing <strong>HOLDS AN ABILITY</strong>, the ability in large letters and what it allows. It goes away with the banner. A random pick does the same: when the chosen student holds an ability, the strip appears under the RANDOM PICK banner as the name is revealed. While abilities mode is on, a single <code>/</code> waits half a second before showing the leaderboard, to see whether it is the first of three; <code>0</code> then <code>/</code> still opens the class league at once.</p>
+<p>If an ability was used by mistake, press <strong>Undo</strong> (the button or Ctrl + Alt + F9): the student holds it again, and an UNDO banner shows the ability under their name. Undo steps back through points and ability uses in the order they happened. If the student has meanwhile got another ability, Undo says so and leaves that one, because a student holds one at a time. <strong>Give back the last used ability</strong> on the Abilities page does the same for the most recent use.</p>
+<h3>Giving an ability by hand</h3>
+<p>On the Abilities page, click the ability in the list, select the student's number on the Classroom page (or type it on the numpad), then click <strong>Give the selected ability to student …</strong>. The student gets it at once, whatever the chance is set to, and the SELECTED banner is shown with the strip filling up under it. If the student already holds an ability, it is replaced. Abilities mode must be on.</p>
+<h3>The list of abilities</h3>
+<p>The program starts with five abilities that need no equipment:</p>
+<table><tr><th>Ability</th><th>What the student may do</th><th>Weight</th></tr>
+<tr><td>تلميح المعلم</td><td>احصل على تلميح بسيط للاجابة</td><td>25</td></tr>
+<tr><td>اختار الطالب القادم</td><td>اختر احد زملائك للاجابة</td><td>25</td></tr>
+<tr><td>ضعف النقاط</td><td>احصل على ضعف نقاط الاجابة</td><td>15</td></tr>
+<tr><td>مضاد حيوي</td><td>الغي قدرة احد زملائك قبل ان يستخدمها</td><td>15</td></tr>
+<tr><td>قنبلة</td><td>اسال زميلك ان لم يجب ينقص درجة</td><td>10</td></tr></table>
+<p>These are used only when there is no saved list yet (<code>Data\abilities.tsv</code>); a list you have already edited is kept.</p>
+<p>Click a cell to change a name, a description or a weight; <strong>Add ability</strong> adds a row and <strong>Remove selected</strong> deletes one. Names and descriptions can be in Arabic. The <strong>weight</strong> is the rarity: an ability's chance of being the one drawn is its weight divided by the total of all weights, shown in the <strong>Share</strong> column. A weight of 0 means it is never drawn. Changing or removing an ability does not affect students who already hold it. <strong>Preview: ability won</strong> shows a sample point banner with the strip filling up under it, and <strong>Preview: ability used</strong> shows the ABILITY USED card, both with a sample student.</p>
+<h3>Who holds what</h3>
+<p>The bottom of the Abilities page lists the students of the selected class who hold an ability. <strong>Clear this class's abilities…</strong> removes all of them for that class after asking you to confirm; other classes are not affected. <strong>Clear ALL classes' abilities…</strong> removes every held ability in every class, also after asking. Switching abilities mode off keeps everything for when you switch it on again.</p>
+
+<h2 id="violations">Behaviour violations</h2>
+<p>The <strong>Violations</strong> page records behaviour violations. Banners on the classroom screen show each step: SELECTED while you type the student number, amber with the student's name while you type the code, red with the violation once it is recorded, and blue when it is undone. While violation entry is on, a small <strong>VIOLATION MODE</strong> sign stays in the bottom-right corner of the classroom screen, with the step you are on. At the code step it grows into the list of violation types with their codes, each code in a ring coloured by its degree (yellow بسيطة, orange متوسطة, red جسيمة); the code you type is highlighted in the list before you press <code>+</code>, and <code>.</code> clears it; the list always matches the sheet الأنواع, so types you add, remove or rename appear there after <strong>Reload from the file</strong>. The sign goes when the violation is recorded or cancelled. Recording and removing a violation each play their own sound, which you can change or mute on the <strong>Sounds</strong> page. Switch off <strong>Show violation banners on the classroom screen</strong> to record without the banners and the sign. Violations are kept in their own workbook, <code>Data\violations\violations.xlsx</code>, never in the points workbook. The points workbook must be connected, because the student's name and class are read from it.</p>
+<h3>Recording with the numpad</h3>
+<table><tr><th>Numpad keys</th><th>Step</th></tr>
+<tr><td><code>. . .</code></td><td>Three dots in a row start violation entry. A red <strong>VIOLATION</strong> chip appears at the top of the helper window.</td></tr>
+<tr><td><code>12</code> then <code>+</code></td><td>The student. As you type, a <strong>SELECTED</strong> banner with an amber outline (instead of the usual silver) shows the name so you can check it; <code>+</code> confirms and the amber violation banner takes its place. <code>+</code> alone takes the student already selected.</td></tr>
+<tr><td><code>5</code> then <code>+</code></td><td>The violation code. The violation is recorded with today's date, the time and the class.</td></tr>
+<tr><td><code>−</code></td><td>Cancel, at any step</td></tr>
+<tr><td><code>.</code></td><td>Clear what you typed in this step</td></tr>
+<tr><td><code>. . .</code> then <code>*</code></td><td>Undo the last violation recorded since the helper was started</td></tr></table>
+<p>The numpad remote must be on. Entry stops by itself after 20 seconds without a key, and the numpad goes back to points. A wrong student number or code is refused and the step stays open so you can type it again. While violation entry is on, <code>/</code> does nothing.</p>
+<h3>Recording with the window</h3>
+<p>Choose the student and the violation, then <strong>Record</strong>. <strong>Undo last violation</strong> removes the last one recorded since the helper was started.</p>
+<h3>After the lesson: action and note</h3>
+<p>The <strong>Record</strong> list shows the selected class, newest first (choose <strong>All classes</strong> to see every class). Choose an action (تنبيه شفهي، تواصل مع ولي الأمر، تحويل للأخصائي الاجتماعي) and type a note in the row; each change is saved to <code>violations.xlsx</code> at once. To delete a violation, click it in the list, then <strong>Remove selected violation…</strong> and confirm.</p>
+<h3>Alerts</h3>
+<p>The default rule is 3 violations of the same type by one student within 14 days; both numbers can be changed. Students who reach it and have no action entered on those violations are listed, with the suggestion تواصل مع ولي الأمر. After contacting the parent, select the student and click <strong>Mark selected: parent contacted</strong>.</p>
+<h3>Violation types and codes</h3>
+<p>The first time, the helper creates <code>violations.xlsx</code> with eight types:</p>
+<table><tr><th>Code</th><th>Violation</th><th>Degree</th></tr>
+<tr><td>1</td><td>إزعاج / كثرة الكلام</td><td>بسيطة</td></tr>
+<tr><td>2</td><td>عدم إحضار الكتاب أو الأدوات</td><td>بسيطة</td></tr>
+<tr><td>3</td><td>عدم الحل في الكراسة أثناء الحصة</td><td>بسيطة</td></tr>
+<tr><td>4</td><td>النوم في الحصة</td><td>بسيطة</td></tr>
+<tr><td>5</td><td>الأكل والشرب أثناء الحصة</td><td>بسيطة</td></tr>
+<tr><td>6</td><td>التأخر عن الحصة</td><td>بسيطة</td></tr>
+<tr><td>7</td><td>الهروب من الحصة</td><td>متوسطة</td></tr>
+<tr><td>8</td><td>عدم احترام المعلم أو الزملاء</td><td>جسيمة</td></tr></table>
+<p>A <code>violations.xlsx</code> made by the previous copy of the helper that still has its first six types, unchanged, is given these eight; the violations already recorded are kept. To change them, click <strong>Open violations.xlsx</strong>, edit the sheet <strong>الأنواع</strong> (code, violation, degree), save, close the file, then click <strong>Reload from the file</strong>. You can also correct rows, actions and notes in the sheet <strong>السجل</strong>; the helper keeps your edits.</p>
+<h3>When violations.xlsx is open in Excel</h3>
+<p>The helper cannot save while the file is open. Violations recorded meanwhile are shown in the window as usual, wait in <code>pending.json</code> in the same folder, and a red chip at the top says how many are waiting. The helper tries again every 20 seconds, at closing and at the next start, so nothing is lost; close the file in Excel and they are saved. Before each save the helper reads the file again, so edits you saved in Excel are kept, and the previous file is kept as <code>violations-backup.xlsx</code>.</p>
+
+<h2 id="reports">Parent reports</h2>
+<p>The <strong>Reports</strong> page makes the behaviour report for parents (تقرير سلوكي لولي الأمر).</p>
+<p>Fill in <strong>Report settings</strong> once, at the bottom of the Reports page: school, teacher, subject and whether your students are boys or girls (الطالب / ابنكم or الطالبة / ابنتكم).</p>
+<p>In <strong>Parent reports</strong>, choose the class, the student, the period of the violations (this week, Sunday to Thursday; this month; or custom dates) and the weeks of the participation points (<strong>Points from</strong> … <strong>to</strong> …). Then:</p>
+<ul>
+<li><strong>Make report</strong> saves a right-to-left Word file in <code>Data\reports\&lt;class&gt;</code> and, with <strong>Also save as PDF</strong> on, a PDF made by Microsoft Word; the PDF opens when it is ready. The report has the school, the title تقرير سلوكي لولي الأمر and the date; the student's details and the period; the participation points of the period, with each week's points; the number of violations of each type; the list of violations with date, day, degree, action and note (or a positive sentence when there are none); your notes and recommendations (typed in the box, or lines to write on by hand); and the teacher's and parent's signatures with يُرجى إعادة التقرير موقّعاً.</li>
+<li>Tick the students to report on in the list: one student, a group, or the whole class. <strong>Select all</strong> ticks everyone and <strong>Clear</strong> unticks everyone. <strong>With violations</strong> ticks only the students who have a violation in the chosen period, and <strong>No violations</strong> ticks only those who have none, for example to send praise reports.</li>
+<li><strong>Print</strong> (whole class or a selected group of students; a single student always gets a full page) chooses how many students share a sheet of paper: <strong>1 per page</strong> (a full A4 page each; for the whole class, one file per student in a folder named after the class and the dates), <strong>2 per page</strong> (A4 landscape cut into two halves) or <strong>4 per page</strong> (A4 cut into quarters). With 2 or 4 per page the whole class comes in one file to print, with dashed lines to cut along; the text is smaller and the violation details show the most recent 6 (2 per page) or 3 (4 per page), with a note of the total. A report that is too long for its part makes that part taller instead of being cut off.</li>
+</ul>
+<p><strong>Include in the report</strong> chooses the optional parts: participation points (نقاط المشاركة), violation details (تفاصيل المخالفات) and teacher's notes (ملاحظات المعلم وتوصياته). <strong>Time of each violation</strong> (off at first) adds a الوقت column to the violation details, and <strong>Action taken</strong> (on at first) shows or leaves out the الإجراء column. A part that is switched off is left out of the report altogether; the student's details, the violation summary and the signatures are always there. Your choices are kept for next time.</p>
+<p>When a student has no violations, the summary shows a sentence instead of the table. The original is يسعدنا إبلاغكم بأن ابنكم لم تُسجَّل عليه أي مخالفة سلوكية خلال هذه الفترة، شاكرين لكم حسن متابعتكم وتعاونكم (with ابنتكم / عليها for girls). To use your own, edit it under <strong>Sentence when there are no violations</strong> in Report settings; it is saved when you leave the box. <strong>Restore the original sentence</strong> brings the original back.</p>
+<p><strong>Your signature.</strong> Sign on white paper, photograph or scan it, and in Report settings click <strong>Choose signature picture…</strong>. The paper around the signature is cleared and the picture is trimmed, so only the ink is printed; the preview shows the result. With <strong>Print my signature on the reports</strong> on, it appears next to توقيع المعلم on every report (also with 2 or 4 per page), so you do not have to sign each one; the parent's line stays empty. <strong>Remove</strong> brings back the dotted line. The picture is kept as <code>Data\signature.png</code>.</p>
+<p><strong>Participation points</strong> are the sum of the weekly columns of the class sheet from the first to the last week you choose (weeks 1–20 at first; weeks not reached yet add nothing). The report shows the total, the weeks (for example الأسابيع 3–6) and, when there are few enough weeks, each week's points. Your choice of weeks is kept for next time. If the PDF cannot be made (Word missing or busy), the Word file is still saved: open it and choose Save As → PDF.</p>
+
+<h2>Leaderboard and class league</h2>
+<p>Press <strong>Ctrl + Alt + F10</strong>, click <strong>Leaderboard</strong>, or press <code>/</code> on the numpad to show the top 5 of the selected class and period over your slideshow. When the period is <strong>الإجمالي</strong> it shows the whole term. Rows read right to left: the rank on the right (a gold crown for first place, then silver, bronze and slate tiles), the student's name in the middle, and the points on the left. A soft bar behind each row shows its share of the leading score. Students with equal points share a rank, and the next score down takes the next rank (1, 1, 1, 2). Ranks 1 to 5 are shown, up to 8 rows. The footer shows the class total and how many students have scored.</p>
+<p><strong>Class league.</strong> Press <strong>Ctrl + Alt + F11</strong>, click <strong>Class league</strong>, or press <code>0</code> then <code>/</code> on the numpad to compare every class listed in <strong>الإعدادات</strong>. Classes are ranked by <em>average points per student</em> for the selected period, to one decimal, so a larger class has no advantage. Pressing F10 while the league is showing switches straight to the class leaderboard, and F11 switches back.</p>
+<p>While either board is visible, every saved +1, −1 or Undo updates it at once and highlights that student (or that student's class) in green. When the order changes, rows glide to their new places and a green up-arrow marks the climber. To let the class watch this during a lesson, set the display time to <strong>0</strong> so the board stays up while you give points.</p>
+<p>Set how long a board stays in <strong>Notifications → Leaderboard and class league → Display time</strong>: 10 seconds unless you change it, up to 120, and <strong>0</strong> keeps it until you press the shortcut again. Pressing the shortcut again always hides it. The boards only read Excel.</p>
+
+<h2>Banners on the classroom screen</h2>
+<h3>Point banner</h3>
+<p>After each saved addition, deduction or Undo, a banner at the top centre of the screen shows the student's name, the point change and the new weekly points, with the class, week and student number. Additions are green, deductions red and Undo blue. <strong>Point banners are on</strong> unless you switch off <strong>Show point banners</strong> on the Notifications page. There you also set the display time (1–30 seconds; 3 unless you change it) and the display. <strong>Preview banner</strong> shows a sample without changing Excel; <strong>Hide banner</strong> removes it at once.</p>
+<p>The banner is designed to show over fullscreen PowerPoint without taking focus or blocking clicks. It appears only after the save is confirmed; a failure removes any banner still showing. The newest change replaces the previous banner. With Presenter View, choose the projector display explicitly. If the chosen display is disconnected, the screen of the active window is used. Reopen the helper to refresh the display list after connecting a screen.</p>
+<p>The random pick and the numpad's SELECTED banner use the same display and time, and are shown even when point banners are switched off.</p>
+<h3>Rank badge and rank-change banner</h3>
+<p>When a point lifts a student into the class top five for the selected week, two things mark it:</p>
+<ul>
+<li><strong>Gold badge on the point banner:</strong> <strong>NEW LEADER</strong> (alone in first place), <strong>JOINT 1ST</strong>, or <strong>RANK 2</strong> to <strong>RANK 5</strong>, at the top right of the banner. It is also written to the Activity page.</li>
+<li><strong>Small animated banner at the top left:</strong> it shows the student's new place and the students around it; the student's row glides up past the students they overtook and a green up-arrow marks the climber. It stays about two seconds longer than the point banner.</li>
+</ul>
+<p>Neither appears for deductions or Undo, or when more than three students would share the new rank. The small banner is not shown while a leaderboard is on screen, because that animates the change itself. Each has its own switch on the Notifications page, and <strong>Preview rank change</strong> plays the small banner with sample students.</p>
+
+<h2>Your own sounds</h2>
+<ol>
+<li>Open the <strong>Sounds</strong> page. Each action has its own sound: add, deduct, Undo, error, the random-pick tick and reveal, the leaderboard, and an ability won or used.</li>
+<li>Click <strong>Choose WAV…</strong> beside an action, select your clip, then use <strong>Preview</strong>. Preview does not change scores.</li>
+<li>Use <strong>Default</strong> to restore the built-in sound, <strong>Mute</strong> to silence that action, or <strong>Mute all sounds</strong> for quiet operation. To re-enable a muted action, choose Default or select a WAV again.</li>
+</ol>
+<p>Supported files: uncompressed PCM WAV, 8-bit or 16-bit, mono or stereo, 8–96 kHz, at most 10 MB and 30 seconds. Short clips are best. MP3 or M4A must be converted to PCM WAV first; renaming the file does not convert it.</p>
+<p>Choices are saved automatically, and your clip is copied into the program's <code>Data</code> folder, so you can move the original file afterwards. Sounds play through your current Windows output device; the newest sound replaces the previous one, and <strong>Stop sound</strong> stops playback. A sound problem is noted on the Activity page and never cancels or repeats a point.</p>
+
+<h2>Card readers</h2>
+<h3>NFC / PC/SC readers, including Bluetooth</h3>
+<p>For supported ACS contactless readers such as ACR1255U-J1 and ACR1252U. The helper reads a card's ID; it does not write to cards.</p>
+<ol>
+<li>Install the manufacturer's driver if required. For ACR1255U-J1 over Bluetooth, use the <strong>ACS Windows Bluetooth PC/SC driver and its setup instructions</strong>; pairing alone is not enough. Installing a driver may need permission from school IT.</li>
+<li>On <strong>Reader &amp; cards</strong>, click <strong>Find NFC readers</strong>, select the contactless reader, then <strong>Connect NFC</strong>. Do not select a SAM slot if one is listed.</li>
+<li>Remove any card after connecting. Leave <strong>Accept card scans</strong> off while assigning cards.</li>
+<li>Tap a card; its ID appears in the Card ID box. Choose the classroom number and click <strong>Assign card to this number</strong>. Label the card with that number. Repeat, removing each card between taps.</li>
+<li>Switch on <strong>Accept card scans</strong> and the scoring switch. A tap now gives that student +1. Assignments are shared by all classes.</li>
+</ol>
+<p>Remove the card between taps: the reader must be seen empty before the next tap counts. A tap made while Excel is still saving is queued, not lost. A read error switches card scoring off and disconnects the reader; read the message, remove the card and reconnect. The buttons, shortcuts and numpad keep working.</p>
+<h3>Serial / virtual COM readers</h3>
+<p>Select the COM port and the baud rate given by the manufacturer (the second field, 9600 to begin with). The reader must send one ID per line (8N1, no flow control, ending in CR or LF). Only one reader can be connected at a time. Assign IDs as above; a reader that sends a plain number from 1–60 works without assigning. Identical lines less than 1.5 seconds apart are ignored.</p>
+<p>For <strong>Olimex MOD-RFID125-BOX</strong>, use <strong>USB CDC mode</strong> and the manufacturer's <code>mc00</code> setting, set once with a serial terminal while the helper is disconnected. Keyboard-only HID readers and arbitrary Bluetooth LE devices are not supported.</p>
+<h3>Hardware shortlist</h3>
+<p>Prices observed 24 October 2026, excluding shipping and taxes. Delivery to Bahrain and availability were not checked.</p>
+<table><tr><th>Reader</th><th>Listed price</th><th>Connection</th></tr>
+<tr><td><a href="https://store.gototags.com/acs-acr1255u-j1-usb-bluetooth-nfc-reader/">ACS ACR1255U-J1</a></td><td>US$58.83</td><td>Rechargeable Bluetooth + USB. Use PC/SC; wireless needs the ACS Windows Bluetooth driver.</td></tr>
+<tr><td><a href="https://store.gototags.com/acs-acr1252u-nfc-usb-reader/">ACS ACR1252U-M1</a></td><td>US$44.32</td><td>Wired USB-A / PC/SC; no battery.</td></tr>
+<tr><td><a href="https://www.olimex.com/Products/Modules/RFID/MOD-RFID125-BOX/">Olimex MOD-RFID125-BOX</a></td><td>€19.95</td><td>Wired USB CDC / serial. Needs its mode and repeat settings changed.</td></tr></table>
+<p>For the ACS readers, use ISO14443-A NFC cards such as NTAG213, one per student number. For Olimex, use its 125 kHz tags, such as <a href="https://www.olimex.com/Products/Components/RFID-Tags/125/RFID125-ISO/">RFID125-ISO</a>. The 125 kHz and 13.56 MHz card families are not interchangeable.</p>
+<p>Manufacturer documentation: <a href="https://www.acs.com.hk/en/products/403/acr1255u-j1-acs-secure-bluetooth%C2%AE-nfc-reader/">ACR1255U-J1 specifications</a> · <a href="https://www.acs.com.hk/en/driver/403/acr1255u-j1-acs-secure-bluetooth%C2%AE-nfc-reader/">ACS drivers</a> · <a href="https://www.acs.com.hk/en/products/342/acr1252u-usb-nfc-reader-iii-nfc-forum-certified-reader">ACR1252U specifications</a> · <a href="https://www.olimex.com/Products/Modules/RFID/MOD-RFID125-BOX/resources/MOD-RFID125-BOX.pdf">Olimex manual</a></p>
+
+<h2>Your workbook</h2>
+<p>The helper expects student numbers in column A and names in column B, rows 10–69, with the week headers in E9:X9, and the class and week selected in <strong>لوحة الصدارة!B4</strong> and <strong>F4</strong>. A point is refused, with the reason shown, when no single week is selected (for example the whole term), when the student number is missing or duplicated, or when the points cell holds a formula, is protected or is not a number. Reordering or renumbering students changes which student a card or number means in that class.</p>
+<p>Each point saves the whole workbook, including any other changes you have made in it. The helper does not move your workbook, makes no network requests and does not close Excel when it exits. The <strong>الترتيب</strong> column inside the class sheets is calculated by the workbook itself and may count tied ranks differently from the helper's boards (1, 1, 1, 4 instead of 1, 1, 1, 2); the helper does not change workbook formulas.</p>
+
+<h2>The Data folder</h2>
+<p>Everything the helper keeps is in <code>Data</code>, beside the program: your settings, sounds, card assignments, recent random picks, the abilities list and who holds an ability, the behaviour violations (<code>Data\violations</code>) and parent reports (<code>Data\reports</code>), workbook backups and the log of every point (<code>scan-log.csv</code>). <strong>Open Data folder</strong> in the sidebar opens it. A new copy of the program starts with an empty <code>Data</code> folder, which fills as you use it. If the folder cannot be written, the program stops at start with an explanation.</p>
+<ul>
+<li><strong>Moving the program:</strong> move the whole folder, with <code>Data</code>.</li>
+<li><strong>Replacing the program with a newer copy:</strong> close the helper, extract the new copy into a new folder, and copy your <code>Data</code> folder into it before starting. Your saved settings are kept as they are, including ones whose starting value is different in the new copy.</li>
+<li><strong>Starting clean:</strong> close the helper and move <code>Data</code> somewhere else.</li>
+<li><code>Data\cache</code> is left over from older versions and is no longer used. It can be deleted.</li>
+</ul>
+
+<h2>If something goes wrong</h2>
+<table><tr><th>What you see</th><th>What to do</th></tr>
+<tr><td>No workbook is listed</td><td>Open the workbook in desktop Excel, click into another window once, then <strong>Refresh</strong>. If Excel is running twice, open the workbook in the Excel that the helper found.</td></tr>
+<tr><td>“Excel is busy or a cell is being edited”</td><td>Finish typing in the cell, or close the dialog that Excel is showing, then try again.</td></tr>
+<tr><td>“Could not confirm save. Scoring PAUSED”</td><td>Look at the student's cell in Excel before giving more points, then turn scoring on again.</td></tr>
+<tr><td>“A shortcut is already in use”</td><td>Another program has taken one of the Ctrl + Alt shortcuts. Use the buttons or the numpad.</td></tr>
+<tr><td>The banner is on the wrong screen</td><td>Choose the projector under <strong>Notifications → Show on</strong>.</td></tr>
+<tr><td>“violations waiting to be saved”</td><td>Close <code>violations.xlsx</code> in Excel. They are saved within 20 seconds.</td></tr>
+<tr><td>“Violations file problem”</td><td><code>violations.xlsx</code> could not be read; point at the chip to see why. The helper does not overwrite it; new violations wait in <code>pending.json</code>. Restore <code>violations-backup.xlsx</code> or move the damaged file away, then click <strong>Reload from the file</strong>.</td></tr>
+<tr><td>The .exe will not start</td><td>Use <code>Start.cmd</code>.</td></tr>
+</table>
+
+<h2>Before the first lesson</h2>
+<p>Try these once on your own laptop, with PowerPoint fullscreen on the projector: +1, −1 and Undo twice; changing the class and week from the helper; <code>12 + + +</code> on the numpad; the leaderboard and the class league; if you use abilities mode, both previews on the Abilities page and <code>12 / / /</code>; a point that changes the order while the leaderboard is showing; and <strong>Preview pick</strong> and <strong>Preview rank change</strong> on the Notifications page. If you use a card reader, check that it appears under <strong>Find NFC readers</strong> or sends its ID text reliably before switching on <strong>Accept card scans</strong>.</p>
+</main></html>
