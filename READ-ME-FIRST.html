@@ -21,12 +21,22 @@
 <ol>
 <li>Open your Excel workbook in desktop Excel.</li>
 <li>Start the program. The workbook used last time is connected automatically if it is open; otherwise click <strong>Refresh</strong>, select the workbook, then <strong>Connect workbook</strong>. A backup is saved before scoring; the newest 5 backups are kept.</li>
-<li>Choose the <strong>Class</strong> and <strong>Week</strong>. This sets <strong>لوحة الصدارة!B4</strong> and <strong>F4</strong> and saves the workbook; you can also change them in Excel, and the pickers follow. The lists come from <strong>الإعدادات!A5:A28</strong> and <strong>D5:D25</strong>; a class appears only if it has a sheet.</li>
+<li>Choose the <strong>Class</strong> and <strong>Week</strong>. This sets <strong>لوحة الصدارة!B4</strong> and <strong>F4</strong> and saves the workbook; you can also change them in Excel, and the pickers follow. The lists come from <strong>الإعدادات!A5:A28</strong> and <strong>D5:D25</strong>; a class appears only if it has a sheet. Or choose <a href="#autoweek"><strong>Automatic</strong></a> at the top of the Week list and the week follows the calendar.</li>
 <li>Turn on the <strong>scoring switch</strong> at the top right, so that it reads <strong>SCORING ON</strong>. Scoring always starts paused.</li>
 <li>Choose a student number from 1–60. The student's name and weekly points appear; they refresh about once a second.</li>
 <li>Click <strong>+1 Add point</strong> or <strong>−1 Deduct point</strong>, or use a shortcut, the numpad or a card. A sound and a banner follow once Excel has saved the point; a different sound means the point was not given, and the line at the bottom of the window says why.</li>
 <li>Keep Excel and the helper open while presenting.</li>
 </ol>
+
+<h2 id="autoweek">Automatic week</h2>
+<p>Choose <strong>Automatic</strong> at the top of the <strong>Week</strong> list. The first time, the helper asks you to pick any day in week 1 of the term; after that it is remembered. School weeks run <strong>Sunday to Thursday</strong>, and Friday and Saturday still count as the week that has just ended.</p>
+<ul>
+<li>The week is written to <strong>لوحة الصدارة!F4</strong> (and the workbook saved) when the workbook is connected, when you choose Automatic, and each Sunday when a new week starts, also if the helper was left open.</li>
+<li>Choosing a week number in the list turns Automatic off. Choose <strong>Automatic</strong> to turn it on again.</li>
+<li>Choosing <strong>الإجمالي</strong>, or changing F4 in Excel, keeps Automatic on: your choice stays until you choose Automatic, connect the workbook again or a new week starts. The line under the Week list says that the automatic week is paused.</li>
+<li>Weeks are counted by the calendar. After a week with no school, open <strong>Options → Set week 1…</strong> and set week 1 one week later.</li>
+<li>Before week 1 the sheet stays on week 1; after the last week it stays on the last one and the helper says so. At the start of a new term, set week 1 again.</li>
+</ul>
 
 <h2>The window</h2>
 <p>The sidebar on the left has nine pages:</p>
@@ -36,7 +46,7 @@
 <tr><td>Abilities</td><td>Abilities mode: the switch, the chance, the list of abilities and who holds one.</td></tr>
 <tr><td>Violations</td><td>Behaviour violations: recording, alerts, actions and notes, and the violation codes.</td></tr>
 <tr><td>Reports</td><td>Parent reports in Word and PDF, and their settings.</td></tr>
-<tr><td>Options</td><td>The random-pick rules, the numpad key list and the keyboard shortcut list.</td></tr>
+<tr><td>Options</td><td>Week 1 for the automatic week, the random-pick rules, the numpad key list and the keyboard shortcut list.</td></tr>
 <tr><td>Notifications</td><td>The banners on the classroom screen: point banner, random-pick animation, rank changes and leaderboard time.</td></tr>
 <tr><td>Sounds</td><td>A sound for each action.</td></tr>
 <tr><td>Reader &amp; cards</td><td>Connecting a card reader and assigning cards to student numbers.</td></tr>

@@ -216,6 +216,8 @@ public partial class ScanForm : Form {
         excel=app; book=wb; connectedPath=(string)wb.FullName; undoStack.Clear(); pendingScores.Clear();
         selection.Text="Connected: "+connectedPath+Environment.NewLine+"Current selection: "+cls+" / "+week;
         LoadSelectors();
+        // Automatic week: set again for this connection by the next tick, after the messages below.
+        autoWeekSunday=DateTime.MinValue; autoWeekProblem=""; nextPreview=DateTime.MinValue;
         try { settings.Set("workbook",connectedPath); } catch {}
         Report("Workbook connected. A backup was saved. Turn on scoring when ready.");
         RefreshPreview();
@@ -331,6 +333,7 @@ public partial class ScanForm : Form {
             CheckBook();
             if(delta!=1 && delta!=-1) throw new Exception("Point change must be +1 or -1.");
             if(id<1 || id>MaxStudent) throw new Exception("Card number must be from 1 to "+MaxStudent+".");
+            if(AutoWeekDue) ApplyAutoWeek(); // a new week may have just started: never score into the old one
             dynamic board=book.Worksheets["لوحة الصدارة"];
             object rawClass, rawWeek; ReadChoice(board,out rawClass,out rawWeek);
             string cls=Convert.ToString(rawClass);
@@ -458,6 +461,7 @@ public partial class ScanForm : Form {
         if(!busy && pendingScores.Count>0) { PendingScore next=pendingScores.Dequeue(); ChangePoints(next.Id,next.Delta,next.Source); }
         if(!busy && DateTime.UtcNow>=nextPreview) {
             nextPreview=DateTime.UtcNow.AddSeconds(1);
+            AutoWeekTick();
             RefreshPreview();
         }
     }

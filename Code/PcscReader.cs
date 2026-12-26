@@ -98,6 +98,10 @@ public static class ScoringRules {
         if(Double.IsNaN(next)||Double.IsInfinity(next)||next>100||next< -100)throw new ArgumentException("This would exceed the workbook's -100 to 100 points limit.");
         return next;
     }
+    // School weeks run Sunday to Thursday; Friday and Saturday still belong to the week that has just ended.
+    public static DateTime WeekSunday(DateTime day){return day.Date.AddDays(-(int)day.DayOfWeek);}
+    // 1 for the week that holds firstWeek, 2 for the next one; 0 or less before it.
+    public static int SchoolWeek(DateTime firstWeek,DateTime day){return (WeekSunday(day)-WeekSunday(firstWeek)).Days/7+1;}
     public static string ParseUid(byte[] result,int length){
         if(length<3||length>result.Length||result[length-2]!=0x90||result[length-1]!=0)throw new Exception("Card UID unavailable. Use a supported NFC card and remove/re-tap it.");
         int uidLength=length-2;
@@ -123,6 +127,9 @@ public static class ScoringRules {
         return rank==1?"JOINT 1ST":"RANK "+rank;
     }
     public static void SelfTest(){
+        DateTime sunday=new DateTime(2026,8,30);
+        if(SchoolWeek(sunday,sunday)!=1 || SchoolWeek(sunday,sunday.AddDays(6))!=1 || SchoolWeek(sunday,sunday.AddDays(7))!=2 || SchoolWeek(sunday,sunday.AddDays(-1))!=0 ||
+           SchoolWeek(sunday.AddDays(3),sunday)!=1 || SchoolWeek(sunday,new DateTime(2027,1,3))!=19)throw new Exception("School week checks failed.");
         if(NextScore(0,1)!=1 || NextScore(0,-1)!=-1 || NextScore(7,-1)!=6 || NextScore(-99,-1)!=-100 || NextScore(99,1)!=100)throw new Exception("Score checks failed.");
         bool rejected=false;try{NextScore(-100,-1);}catch(ArgumentException){rejected=true;}if(!rejected)throw new Exception("Lower limit check failed.");
         rejected=false;try{NextScore(100,1);}catch(ArgumentException){rejected=true;}if(!rejected)throw new Exception("Upper limit check failed.");

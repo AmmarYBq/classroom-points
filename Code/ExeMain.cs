@@ -2,8 +2,8 @@
 // The .exe is this file plus the same .cs files, compiled ahead of time; it uses the same Data folder beside it.
 [assembly: System.Reflection.AssemblyTitle("Classroom Points")]
 [assembly: System.Reflection.AssemblyProduct("Classroom Points")]
-[assembly: System.Reflection.AssemblyVersion("60.0.0.0")]
-[assembly: System.Reflection.AssemblyFileVersion("60.0.0.0")]
+[assembly: System.Reflection.AssemblyVersion("61.0.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("61.0.0.0")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.5")]
 
 namespace ClassroomScan {

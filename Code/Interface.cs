@@ -72,7 +72,7 @@ public partial class ScanForm {
         side.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));
         side.RowStyles.Add(new RowStyle(SizeType.Absolute,Theme.S(76)));side.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         side.RowStyles.Add(new RowStyle(SizeType.Percent,100));side.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        side.Controls.Add(new BrandMark{Text="Classroom Points",Caption="version 60",Dock=DockStyle.Fill,Margin=Padding.Empty},0,0);
+        side.Controls.Add(new BrandMark{Text="Classroom Points",Caption="version 61",Dock=DockStyle.Fill,Margin=Padding.Empty},0,0);
         navList.Dock=DockStyle.Top;navList.AutoSize=true;navList.AutoSizeMode=AutoSizeMode.GrowAndShrink;navList.ColumnCount=1;navList.Margin=new Padding(0,Theme.S(6),0,0);
         navList.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));
         side.Controls.Add(navList,0,1);
@@ -197,6 +197,7 @@ public partial class ScanForm {
         screenCard.Controls.Add(screenRow);
 
         // ── Options ────────────────────────────────────────────────────────────────
+        BuildAutoWeekControls(Card(options));
         var pickCard=Card(options);
         Heading(pickCard,"Random pick","Who can be drawn when you choose a random student. The reveal animation is set in Notifications.");
         BuildRecentControls(pickCard);
@@ -405,7 +406,7 @@ public partial class ScanForm {
                 cls=Convert.ToString(rawClass);
             } else {cls=data.Class;rawWeek=data.RawWeek;}
             string week=Normal(rawWeek);
-            string shown=Bidi("Connected: "+BookName(connectedPath)+"   ·   Excel shows "+cls+"   /   "+week);
+            string shown=Bidi("Connected: "+BookName(connectedPath)+"   ·   Excel shows "+cls+"   /   "+week+AutoWeekNote(week));
             if(selection.Text!=shown)selection.Text=shown;
             ShowLink(String.IsNullOrWhiteSpace(cls)?BookName(connectedPath):cls+(week==""?"":"   ·   "+week),Green);
             SyncSelectors(cls,week);
